@@ -23,16 +23,19 @@ Generate crisp, production-ready PNG graphics for any project by authoring struc
 ## Workflow
 
 1. **Pick a preset** from [presets.md](./references/presets.md) (canvas dimensions, safe margins, and target file size).
-2. **Design the layout** on an explicit grid before writing SVG:
-   - Use a compact 4 to 6 color palette (background, surface, primary, accent, ink, muted).
+2. **Choose a visual style** from [styles.md](./references/styles.md):
+   - Inspect workspace files (`tokens.css`, `README.md`, `package.json`) first to match existing brand colors.
+   - If the style is open-ended, suggest 1 best-fit style plus 2 alternatives to the user before authoring. If the user or project already specifies a style/palette, proceed immediately.
+3. **Design the layout** on an explicit grid before writing SVG:
+   - Follow the chosen style's 4 to 6 color palette (background, surface, primary, accent, ink, muted).
    - Reserve generous outer padding (at least 8% to 12% of the shortest side) so text and icons never clip.
-3. **Author clean SVG** following the SVG Hygiene Rules below.
-4. **Convert to PNG** using the bundled script (auto-detects `resvg`, `rsvg-convert`, `inkscape`, `magick`, `convert`, or headless Chrome/Edge):
+4. **Author clean SVG** following the SVG Hygiene Rules below.
+5. **Convert to PNG** using the bundled script (auto-detects `resvg`, `rsvg-convert`, `inkscape`, `magick`, `convert`, or headless Chrome/Edge):
    ```bash
    node <skill-dir>/scripts/svg2png.mjs input.svg output.png --width 1200 --scale 2
    ```
    If `node` is not installed, run `rsvg-convert -w <W> -h <H> -o output.png input.svg` or `magick -background none input.svg -resize <W>x<H>! PNG32:output.png` directly.
-5. **Verify the output**:
+6. **Verify the output**:
    - Confirm the JSON output reports `"ok": true` with the expected `width`, `height`, and `bytes`.
    - Open or inspect the generated PNG when visual layout accuracy is critical (complex infographics or hero text).
 

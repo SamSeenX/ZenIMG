@@ -22,6 +22,18 @@ ZenIMG is an open-source [Agent Skill](https://agentskills.io) built for Antigra
   <sub><strong>256x256 App Icon / Compact OpenGraph Thumbnail</strong> (<a href="assets/sample-icon-og.svg">Source SVG</a>)</sub>
 </p>
 
+## Built-In Visual Styles (9 Presets)
+
+ZenIMG inspects your project's theme or recommends a visual style so your graphics never look like generic AI templates. Below is the same mini-infographic rendered across all 9 built-in styles from [styles.md](skills/zenimg/references/styles.md):
+
+| Calm Paper | Dark Graphite | Cozy Pastel |
+| :---: | :---: | :---: |
+| ![Calm Paper](assets/styles/calm-paper.png) | ![Dark Graphite](assets/styles/dark-graphite.png) | ![Cozy Pastel](assets/styles/cozy-pastel.png) |
+| **Dev Terminal** | **Swiss Bold** | **Technical Blueprint** |
+| ![Dev Terminal](assets/styles/dev-terminal.png) | ![Swiss Bold](assets/styles/swiss-bold.png) | ![Technical Blueprint](assets/styles/technical-blueprint.png) |
+| **Neo-Brutalist** | **Clean Fintech** | **Midnight Aurora** |
+| ![Neo-Brutalist](assets/styles/neo-brutalist.png) | ![Clean Fintech](assets/styles/clean-fintech.png) | ![Midnight Aurora](assets/styles/midnight-aurora.png) |
+
 ## Why ZenIMG?
 
 - **No image-gen API needed:** AI agents write structured, editable SVG and convert it locally to high-DPI PNGs.

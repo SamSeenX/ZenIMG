@@ -2,6 +2,13 @@
 
 All notable changes to ZenIMG are documented in this file.
 
+## [1.1.0] - 2026-12-08
+
+### Added
+- Added `skills/zenimg/references/styles.md` with 9 distinct visual styles (Calm Paper, Dark Graphite, Cozy Pastel, Dev Terminal, Swiss Bold, Technical Blueprint, Neo-Brutalist, Clean Fintech, Midnight Aurora).
+- Updated `skills/zenimg/SKILL.md` with project-aware style selection before authoring SVGs.
+- Generated 9 style-comparison infographic PNGs in `assets/styles/` and added the Visual Styles Gallery to `README.md`.
+
 ## [1.0.1] - 2026-12-08
 
 ### Added
