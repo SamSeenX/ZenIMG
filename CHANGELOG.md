@@ -2,6 +2,11 @@
 
 All notable changes to ZenIMG are documented in this file.
 
+## [1.1.1] - 2026-12-08
+
+### Changed
+- Refined `Swiss Bold`, `Cozy Pastel`, and `Calm Paper` in `styles.md` and regenerated their comparison PNGs so all 9 styles are visually distinct at thumbnail scale.
+
 ## [1.1.0] - 2026-12-08
 
 ### Added

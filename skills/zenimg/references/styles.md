@@ -11,9 +11,9 @@ Pick a style that matches the project's existing design tokens or brand personal
 
 ## 1. Calm Paper
 - **Best for:** Note apps, reading tools, editorial blogs, personal portfolios
-- **Palette:** Canvas `#FAF8F5`, Surface `#F2EFE9`, Border `#E2DDD5`, Ink `#1C1917`, Muted `#78716C`, Accent `#C2410C` (terracotta) or `#4D7C0F` (sage)
-- **Typography:** Humanist sans or editorial serif (`Georgia, 'Times New Roman', serif` for display, `system-ui, sans-serif` for body)
-- **Geometry:** Crisp `1px` borders, subtle `rx="12"`, zero glow, high whitespace
+- **Palette:** Canvas `#F5F0E6`, Surface `#EDE6D8`, Border `#D6CFC2`, Ink `#1C1917`, Muted `#78716C`, Accent `#B45309` (warm ochre) and `#4D7C0F` (sage)
+- **Typography:** Editorial serif (`Georgia, 'Times New Roman', serif`) for display with hairline rules, clean sans for body
+- **Geometry:** Warm paper tone, subtle vertical book-margin rule, double-hairline or soft `rx="8"` card frames, zero glow
 
 ## 2. Dark Graphite
 - **Best for:** Developer tools, SaaS dashboards, analytics, dark-mode UIs
@@ -23,9 +23,9 @@ Pick a style that matches the project's existing design tokens or brand personal
 
 ## 3. Cozy Pastel
 - **Best for:** Consumer apps, wellness, education, lifestyle, friendly onboarding
-- **Palette:** Canvas `#FFFDF9`, Surfaces `#FCE7F3` / `#DCFCE7` / `#EDE9FE`, Border `#F3E8FF`, Ink `#3F2E26`, Muted `#7C6A60`, Accent `#EC4899` / `#10B981`
-- **Typography:** Rounded friendly sans, medium-bold headings
-- **Geometry:** Generous `rx="24"` corners, pill badges, soft warm fills
+- **Palette:** Canvas `#FFFDF9`, Surfaces `#EDE9FE` / `#DCFCE7` / `#FFEDD5`, Border `#E9D5FF`, Ink `#4A3728`, Muted `#8C7A6B`, Accents `#C4B5FD` (lavender), `#6EE7B7` (mint), `#FDBA74` (peach)
+- **Typography:** Rounded friendly sans, warm cocoa ink
+- **Geometry:** Generous `rx="28"` pill shapes, soft multi-pastel overlapping background blobs, gentle low-contrast fills
 
 ## 4. Dev Terminal
 - **Best for:** CLI tools, infrastructure, DevOps, open-source READMEs
@@ -35,9 +35,9 @@ Pick a style that matches the project's existing design tokens or brand personal
 
 ## 5. Swiss Bold
 - **Best for:** Posters, launch announcements, marketing heroes, typography-led cards
-- **Palette:** Canvas `#FFFFFF`, Surface `#F4F4F5`, Border `#18181B`, Ink `#09090B`, Muted `#52525B`, Accent `#E11D48` (crimson) or `#2563EB` (cobalt)
-- **Typography:** Oversized tight-tracked sans-serif headlines, strong asymmetric grid
-- **Geometry:** Sharp `rx="0"` to `rx="4"` corners, heavy color blocks, zero gradients
+- **Palette:** Canvas `#FFFFFF`, Color Block `#E11D48` (crimson) or `#2563EB`, Surface `#F4F4F5`, Border `#09090B`, Ink `#09090B`, Muted `#52525B`
+- **Typography:** Oversized uppercase tight-tracked sans-serif headlines, asymmetric grid
+- **Geometry:** Sharp `rx="0"` corners, heavy geometric color blocks, thick `2px-3px` structural rules, zero gradients
 
 ## 6. Technical Blueprint
 - **Best for:** System architecture, hardware/CAD docs, engineering deep-dives
