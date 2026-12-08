@@ -1,0 +1,11 @@
+# Changelog
+
+All notable changes to ZenIMG are documented in this file.
+
+## [1.0.0] - 2026-12-08
+
+### Added
+- Created `skills/zenimg/SKILL.md` with SVG authoring rules, XML hygiene checks, and conversion workflow.
+- Added `skills/zenimg/scripts/svg2png.mjs` zero-dependency Node.js converter with automatic renderer cascade (`resvg`, `rsvg-convert`, `inkscape`, `magick`, `convert`, headless browser) and PNG dimension verification.
+- Added `skills/zenimg/references/presets.md` covering compact 256x256 OG thumbnails, social cards, app icons, hero banners, and infographics.
+- Added `README.md` and MIT `LICENSE`.
