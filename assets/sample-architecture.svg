@@ -1,66 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
   <defs>
-    <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    <radialGradient id="auArch1" cx="0.85" cy="0.15" r="0.55">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auArch2" cx="0.15" cy="0.88" r="0.5">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="auArchArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#22d3ee"/>
     </marker>
   </defs>
-  <rect width="1200" height="600" fill="#0f172a"/>
-  <text x="60" y="76" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="800">ZenIMG Architecture Pipeline</text>
-  <text x="60" y="110" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18">Deterministic local rasterization from structured agent-authored SVG</text>
+  <rect width="1200" height="600" fill="#09090b"/>
+  <rect width="1200" height="600" fill="url(#auArch1)"/>
+  <rect width="1200" height="600" fill="url(#auArch2)"/>
+
+  <text x="60" y="76" fill="#fafafa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="800">ZenIMG Architecture Pipeline</text>
+  <text x="60" y="110" fill="#a1a1aa" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18">Deterministic local rasterization from structured agent-authored SVG</text>
 
   <!-- Step 1 -->
-  <rect x="60" y="168" width="230" height="320" rx="16" fill="#111827" stroke="#334155" stroke-width="2"/>
-  <circle cx="96" cy="208" r="18" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="96" y="214" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">1</text>
-  <text x="128" y="214" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Agent Prompt</text>
-  <text x="84" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Reads SKILL.md &amp;</text>
-  <text x="84" y="288" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">presets.md</text>
-  <rect x="84" y="324" width="182" height="44" rx="8" fill="#1e293b"/>
-  <text x="175" y="351" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">Selects canvas size</text>
-  <rect x="84" y="382" width="182" height="44" rx="8" fill="#1e293b"/>
-  <text x="175" y="409" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">Plans grid &amp; palette</text>
+  <rect x="60" y="168" width="230" height="320" rx="16" fill="#18181b" fill-opacity="0.78" stroke="#3f3f46" stroke-width="1.5"/>
+  <circle cx="96" cy="208" r="18" fill="#a855f7" fill-opacity="0.2" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="96" y="214" text-anchor="middle" fill="#e9d5ff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">1</text>
+  <text x="128" y="214" fill="#fafafa" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Agent Prompt</text>
+  <text x="84" y="264" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="15">Reads SKILL.md &amp;</text>
+  <text x="84" y="288" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="15">styles.md / presets.md</text>
+  <rect x="84" y="324" width="182" height="44" rx="10" fill="#27272a"/>
+  <text x="175" y="351" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, monospace" font-size="13">Selects visual style</text>
+  <rect x="84" y="382" width="182" height="44" rx="10" fill="#27272a"/>
+  <text x="175" y="409" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, monospace" font-size="13">Plans grid &amp; palette</text>
 
-  <line x1="296" y1="328" x2="334" y2="328" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#archArrow)"/>
+  <line x1="296" y1="328" x2="334" y2="328" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#auArchArrow)"/>
 
   <!-- Step 2 -->
-  <rect x="342" y="168" width="230" height="320" rx="16" fill="#111827" stroke="#334155" stroke-width="2"/>
-  <circle cx="378" cy="208" r="18" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="378" y="214" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">2</text>
-  <text x="410" y="214" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Clean SVG</text>
-  <text x="366" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Enforces XML safety</text>
-  <text x="366" y="288" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">&amp; portable fonts</text>
-  <rect x="366" y="324" width="182" height="44" rx="8" fill="#1e293b"/>
-  <text x="457" y="351" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">Explicit viewBox</text>
-  <rect x="366" y="382" width="182" height="44" rx="8" fill="#1e293b"/>
-  <text x="457" y="409" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">8-12% safe margin</text>
+  <rect x="342" y="168" width="230" height="320" rx="16" fill="#18181b" fill-opacity="0.78" stroke="#3f3f46" stroke-width="1.5"/>
+  <circle cx="378" cy="208" r="18" fill="#a855f7" fill-opacity="0.2" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="378" y="214" text-anchor="middle" fill="#e9d5ff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">2</text>
+  <text x="410" y="214" fill="#fafafa" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Clean SVG</text>
+  <text x="366" y="264" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="15">Enforces XML safety</text>
+  <text x="366" y="288" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="15">&amp; portable fonts</text>
+  <rect x="366" y="324" width="182" height="44" rx="10" fill="#27272a"/>
+  <text x="457" y="351" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, monospace" font-size="13">Explicit viewBox</text>
+  <rect x="366" y="382" width="182" height="44" rx="10" fill="#27272a"/>
+  <text x="457" y="409" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, monospace" font-size="13">8-12% safe margin</text>
 
-  <line x1="578" y1="328" x2="616" y2="328" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#archArrow)"/>
+  <line x1="578" y1="328" x2="616" y2="328" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#auArchArrow)"/>
 
   <!-- Step 3 -->
-  <rect x="624" y="168" width="230" height="320" rx="16" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
-  <circle cx="660" cy="208" r="18" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="660" y="214" text-anchor="middle" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="16" font-weight="700">3</text>
-  <text x="692" y="214" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">svg2png.mjs</text>
-  <text x="648" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Cross-platform Node</text>
-  <text x="648" y="288" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">renderer cascade</text>
-  <rect x="648" y="324" width="182" height="44" rx="8" fill="#1e293b"/>
-  <text x="739" y="351" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="13">resvg / rsvg-convert</text>
-  <rect x="648" y="382" width="182" height="44" rx="8" fill="#1e293b"/>
-  <text x="739" y="409" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">inkscape / magick / web</text>
+  <rect x="624" y="168" width="230" height="320" rx="16" fill="#18181b" fill-opacity="0.78" stroke="#a855f7" stroke-width="1.5"/>
+  <circle cx="660" cy="208" r="18" fill="#a855f7" fill-opacity="0.2" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="660" y="214" text-anchor="middle" fill="#e9d5ff" font-family="system-ui, sans-serif" font-size="16" font-weight="700">3</text>
+  <text x="692" y="214" fill="#fafafa" font-family="system-ui, sans-serif" font-size="20" font-weight="700">svg2png.mjs</text>
+  <text x="648" y="264" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="15">Cross-platform Node</text>
+  <text x="648" y="288" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="15">renderer cascade</text>
+  <rect x="648" y="324" width="182" height="44" rx="10" fill="#27272a"/>
+  <text x="739" y="351" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="13">resvg / rsvg-convert</text>
+  <rect x="648" y="382" width="182" height="44" rx="10" fill="#27272a"/>
+  <text x="739" y="409" text-anchor="middle" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="11.5">inkscape / magick / web</text>
 
-  <line x1="860" y1="328" x2="898" y2="328" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#archArrow)"/>
+  <line x1="860" y1="328" x2="898" y2="328" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#auArchArrow)"/>
 
   <!-- Step 4 -->
-  <rect x="906" y="168" width="234" height="320" rx="16" fill="#111827" stroke="#34d399" stroke-width="2"/>
-  <circle cx="942" cy="208" r="18" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="1.5"/>
-  <text x="942" y="214" text-anchor="middle" fill="#34d399" font-family="system-ui, sans-serif" font-size="16" font-weight="700">4</text>
-  <text x="974" y="214" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Verified PNG</text>
-  <text x="930" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Reads PNG IHDR &amp;</text>
-  <text x="930" y="288" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">reports exact bytes</text>
-  <rect x="930" y="324" width="186" height="44" rx="8" fill="#1e293b"/>
-  <text x="1023" y="351" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="13">@2x Retina Ready</text>
-  <rect x="930" y="382" width="186" height="44" rx="8" fill="#1e293b"/>
-  <text x="1023" y="409" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">Transparent or --bg</text>
+  <rect x="906" y="168" width="234" height="320" rx="16" fill="#18181b" fill-opacity="0.78" stroke="#22d3ee" stroke-width="1.5"/>
+  <circle cx="942" cy="208" r="18" fill="#22d3ee" fill-opacity="0.2" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="942" y="214" text-anchor="middle" fill="#67e8f9" font-family="system-ui, sans-serif" font-size="16" font-weight="700">4</text>
+  <text x="974" y="214" fill="#fafafa" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Verified PNG</text>
+  <text x="930" y="264" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="15">Reads PNG IHDR &amp;</text>
+  <text x="930" y="288" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="15">reports exact bytes</text>
+  <rect x="930" y="324" width="186" height="44" rx="10" fill="#27272a"/>
+  <text x="1023" y="351" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, monospace" font-size="13">@2x Retina Ready</text>
+  <rect x="930" y="382" width="186" height="44" rx="10" fill="#27272a"/>
+  <text x="1023" y="409" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, monospace" font-size="13">Transparent or --bg</text>
 
-  <text x="60" y="548" fill="#64748b" font-family="system-ui, sans-serif" font-size="14">Generated with ZenIMG &#8226; assets/sample-architecture.svg</text>
+  <text x="60" y="548" fill="#71717a" font-family="system-ui, sans-serif" font-size="14">Generated with ZenIMG (Midnight Aurora) &#8226; assets/sample-architecture.svg</text>
 </svg>

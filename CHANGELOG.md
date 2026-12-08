@@ -2,6 +2,12 @@
 
 All notable changes to ZenIMG are documented in this file.
 
+## [1.1.2] - 2026-12-08
+
+### Changed
+- Aligned `assets/styles/swiss-bold.png` to the exact same card layout and content as the other 8 style comparisons.
+- Restyled `hero-banner`, `sample-architecture`, `sample-infographic`, and `sample-icon-og` in `assets/` to use the `Midnight Aurora` theme.
+
 ## [1.1.1] - 2026-12-08
 
 ### Changed
