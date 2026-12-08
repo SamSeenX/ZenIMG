@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="barCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="barMint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="#0b1120"/>
+
+  <text x="64" y="78" fill="#f8fafc" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="800">Why SVG-First Beats Image-Gen APIs</text>
+  <text x="64" y="112" fill="#94a3b8" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18">For UI icons, diagrams, social previews, and technical graphics</text>
+
+  <!-- Left Panel: Metric Bars -->
+  <rect x="64" y="152" width="520" height="376" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="96" y="198" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Key Advantages</text>
+
+  <text x="96" y="250" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Crisp Vector Geometry (@1x / @2x / @4x)</text>
+  <text x="552" y="250" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="15" font-weight="700">100%</text>
+  <rect x="96" y="264" width="456" height="16" rx="8" fill="#1e293b"/>
+  <rect x="96" y="264" width="456" height="16" rx="8" fill="url(#barCyan)"/>
+
+  <text x="96" y="328" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Editable Source (Git-Friendly Diffs)</text>
+  <text x="552" y="328" text-anchor="end" fill="#34d399" font-family="ui-monospace, monospace" font-size="15" font-weight="700">100%</text>
+  <rect x="96" y="342" width="456" height="16" rx="8" fill="#1e293b"/>
+  <rect x="96" y="342" width="456" height="16" rx="8" fill="url(#barMint)"/>
+
+  <text x="96" y="406" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Exact Text &amp; Brand Hex Accuracy</text>
+  <text x="552" y="406" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="15" font-weight="700">Exact</text>
+  <rect x="96" y="420" width="456" height="16" rx="8" fill="#1e293b"/>
+  <rect x="96" y="420" width="456" height="16" rx="8" fill="url(#barCyan)"/>
+
+  <text x="96" y="486" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">API Cost per 1,000 Assets: <tspan fill="#34d399" font-weight="700">$0.00 (100% Local)</tspan></text>
+
+  <!-- Right Panel: 2x2 Capability Grid -->
+  <rect x="616" y="152" width="250" height="176" rx="16" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="644" y="198" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">App Icons</text>
+  <text x="644" y="230" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Favicon 32px to</text>
+  <text x="644" y="252" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">PWA 512px packs</text>
+  <text x="644" y="296" fill="#64748b" font-family="ui-monospace, monospace" font-size="13">--width 512</text>
+
+  <rect x="886" y="152" width="250" height="176" rx="16" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="914" y="198" fill="#34d399" font-family="system-ui, sans-serif" font-size="18" font-weight="700">OG Thumbnails</text>
+  <text x="914" y="230" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Compact 256x256</text>
+  <text x="914" y="252" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">square link cards</text>
+  <text x="914" y="296" fill="#64748b" font-family="ui-monospace, monospace" font-size="13">256x256 &lt; 300KB</text>
+
+  <rect x="616" y="352" width="250" height="176" rx="16" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="644" y="398" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Infographics</text>
+  <text x="644" y="430" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Charts, timelines,</text>
+  <text x="644" y="452" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">&amp; system diagrams</text>
+  <text x="644" y="496" fill="#64748b" font-family="ui-monospace, monospace" font-size="13">--scale 2</text>
+
+  <rect x="886" y="352" width="250" height="176" rx="16" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="914" y="398" fill="#f59e0b" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Hero Banners</text>
+  <text x="914" y="430" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Editorial headers</text>
+  <text x="914" y="452" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">for docs &amp; landing</text>
+  <text x="914" y="496" fill="#64748b" font-family="ui-monospace, monospace" font-size="13">1280x640 / 1600x700</text>
+
+  <text x="64" y="564" fill="#64748b" font-family="system-ui, sans-serif" font-size="14">Generated with ZenIMG &#8226; assets/sample-infographic.svg</text>
+</svg>

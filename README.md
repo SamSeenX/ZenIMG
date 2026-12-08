@@ -1,8 +1,26 @@
+<p align="center">
+  <img src="assets/hero-banner.png" alt="ZenIMG Hero Banner" width="100%" />
+</p>
+
 # ZenIMG
 
 **Generate crisp icons, infographics, architecture diagrams, social thumbnails, and hero banners using SVG + local PNG rasterization. Zero cloud image-gen APIs required.**
 
 ZenIMG is an open-source [Agent Skill](https://agentskills.io) built for Antigravity, Claude Code, Codex, Cursor, and any AI coding agent that supports the `SKILL.md` standard.
+
+> Every image on this page was authored as SVG and rendered to PNG by ZenIMG itself.
+
+## Showcase (Generated with ZenIMG)
+
+| Architecture Diagram | Infographic Card |
+| :---: | :---: |
+| ![Architecture Pipeline](assets/sample-architecture.png) | ![SVG-First Infographic](assets/sample-infographic.png) |
+| [Source SVG](assets/sample-architecture.svg) | [Source SVG](assets/sample-infographic.svg) |
+
+<p align="center">
+  <img src="assets/sample-icon-og.png" alt="ZenIMG 256x256 Icon and OG Thumbnail" width="128" /><br/>
+  <sub><strong>256x256 App Icon / Compact OpenGraph Thumbnail</strong> (<a href="assets/sample-icon-og.svg">Source SVG</a>)</sub>
+</p>
 
 ## Why ZenIMG?
 
@@ -57,6 +75,11 @@ Node.js (v18+) plus **any one** of the following renderers on your system:
 
 ```text
 ZenIMG/
+├── assets/
+│   ├── hero-banner.png / .svg
+│   ├── sample-architecture.png / .svg
+│   ├── sample-infographic.png / .svg
+│   └── sample-icon-og.png / .svg
 ├── skills/
 │   └── zenimg/
 │       ├── SKILL.md

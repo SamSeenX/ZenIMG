@@ -2,6 +2,12 @@
 
 All notable changes to ZenIMG are documented in this file.
 
+## [1.0.1] - 2026-12-08
+
+### Added
+- Generated hero banner, architecture diagram, infographic card, and 256x256 icon/OG thumbnail in `assets/` using ZenIMG itself.
+- Embedded visual showcase and source SVG links in `README.md`.
+
 ## [1.0.0] - 2026-12-08
 
 ### Added
