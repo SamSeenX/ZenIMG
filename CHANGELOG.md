@@ -2,6 +2,11 @@
 
 All notable changes to ZenIMG are documented in this file.
 
+## [1.2.2] - 2026-12-09
+
+### Changed
+- Added strict Current Working Directory output rules to `skills/zenimg/SKILL.md` so generated SVGs, previews (`./temp/`), and final assets (`./assets/` or user-chosen folder) are never hidden in `/tmp` or hidden scratch directories.
+
 ## [1.2.1] - 2026-12-09
 
 ### Changed
