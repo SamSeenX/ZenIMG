@@ -56,4 +56,5 @@ Generate crisp, production-ready PNG graphics for any project by authoring struc
 | `--height N` | Target base height in px | `--height 512` |
 | `--scale N` | Multiplier applied to width and height (default `1`) | `--scale 2` |
 | `--bg COLOR` | Solid background fill (default transparent) | `--bg "#0f172a"` |
+| `--sizes LIST` | Batch-export square PNG sizes (writes `<name>-<size>.png`) | `--sizes 32,180,192,512` |
 | `--renderer NAME` | Force a specific renderer (`resvg`, `rsvg-convert`, `inkscape`, `magick`, `convert`, `browser`) | `--renderer rsvg-convert` |

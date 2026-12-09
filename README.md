@@ -4,6 +4,8 @@
 
 # ZenIMG
 
+[![CI](https://github.com/SamSeenX/ZenIMG/actions/workflows/ci.yml/badge.svg)](https://github.com/SamSeenX/ZenIMG/actions/workflows/ci.yml)
+
 **Generate crisp icons, infographics, architecture diagrams, social thumbnails, and hero banners using SVG + local PNG rasterization. Zero cloud image-gen APIs required.**
 
 ZenIMG is an open-source [Agent Skill](https://agentskills.io) built for Antigravity, Claude Code, Codex, Cursor, and any AI coding agent that supports the `SKILL.md` standard.
@@ -71,8 +73,19 @@ ln -s "$(pwd)/ZenIMG/skills/zenimg" ~/.gemini/skills/zenimg
 Agents invoke this automatically, or you can run it directly:
 
 ```bash
+# Single high-DPI PNG
 node skills/zenimg/scripts/svg2png.mjs input.svg output.png --width 1200 --scale 2 --bg "#0f172a"
+
+# Batch-export an app icon / favicon pack (icon-32.png, icon-180.png, icon-192.png, icon-512.png)
+node skills/zenimg/scripts/svg2png.mjs icon.svg icon.png --sizes 32,180,192,512
 ```
+
+## Example Agent Prompts
+
+Once installed, ask your AI agent things like:
+- `"Use zenimg to generate a 256x256 OpenGraph thumbnail for this project in Calm Paper style."`
+- `"Use zenimg to create an architecture diagram of our API pipeline in Technical Blueprint style."`
+- `"Use zenimg to design a minimal app icon and export 32, 180, 192, and 512px PNGs."`
 
 ### Requirements
 
@@ -96,9 +109,16 @@ ZenIMG/
 │   └── zenimg/
 │       ├── SKILL.md
 │       ├── references/
-│       │   └── presets.md
+│       │   ├── presets.md
+│       │   └── styles.md
 │       └── scripts/
+│           ├── svg-utils.mjs
 │           └── svg2png.mjs
+├── tests/
+│   └── svg2png.test.mjs
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── CHANGELOG.md
 ├── LICENSE
 └── README.md

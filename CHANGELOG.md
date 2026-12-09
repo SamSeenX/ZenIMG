@@ -2,6 +2,15 @@
 
 All notable changes to ZenIMG are documented in this file.
 
+## [1.2.0] - 2026-12-09
+
+### Added
+- Extracted `skills/zenimg/scripts/svg-utils.mjs` with pre-flight XML hygiene validation (`validateSvgXml`) and batch `--sizes` argument parsing.
+- Added `--sizes` batch icon export support to `svg2png.mjs`.
+- Fixed headless browser fallback in `svg2png.mjs` to scale SVGs accurately and preserve transparent backgrounds via `--default-background-color=00000000`.
+- Added zero-dependency `node --test` suite in `tests/svg2png.test.mjs` and GitHub Actions CI in `.github/workflows/ci.yml`.
+- Added example agent prompts, batch CLI usage, and CI badge to `README.md`.
+
 ## [1.1.2] - 2026-12-08
 
 ### Changed
