@@ -2,6 +2,11 @@
 
 All notable changes to ZenIMG are documented in this file.
 
+## [1.2.1] - 2026-12-09
+
+### Changed
+- Updated `assets/hero-banner.svg` and `assets/hero-banner.png` to the split light/dark dual-theme design so it blends cleanly on both GitHub Light and Dark UIs.
+
 ## [1.2.0] - 2026-12-09
 
 ### Added
