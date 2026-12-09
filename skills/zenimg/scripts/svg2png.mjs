@@ -2,12 +2,13 @@
 /**
  * ZenIMG SVG-to-PNG Converter
  * Cross-platform, zero-dependency wrapper that cascades through available renderers.
- * Usage: node svg2png.mjs <input.svg> <output.png> [--width N] [--height N] [--scale N] [--bg COLOR] [--sizes 32,180,192,512] [--renderer NAME]
+ * Usage: node svg2png.mjs <input.svg> <output.png> [--width N] [--height N] [--scale N] [--bg COLOR] [--sizes 32,180,192,512] [--max-kb N] [--meta] [--renderer NAME]
  */
 import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
-import { dirname, extname, join, basename, resolve } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parseArgs, parseSvgSize, readPngDimensions, validateSvgXml } from './svg-utils.mjs';
+import { buildDoctorReport, buildMetaSnippet, enforceMaxKb, extractCssTheme } from './zen-tools.mjs';
 
 function hasCmd(cmd) {
   const checker = process.platform === 'win32' ? 'where' : 'which';
@@ -58,11 +59,11 @@ function buildRenderers(inPath, outPath, w, h, bg) {
   ];
 }
 
-function renderOne(inPath, outPath, w, h, bg, forcedRenderer) {
-  const all = buildRenderers(inPath, outPath, w, h, bg);
-  const selected = forcedRenderer ? all.filter((r) => r.name === forcedRenderer && r.available()) : all.filter((r) => r.available());
+function renderOne(inPath, outPath, w, h, opts) {
+  const all = buildRenderers(inPath, outPath, w, h, opts.bg);
+  const selected = opts.renderer ? all.filter((r) => r.name === opts.renderer && r.available()) : all.filter((r) => r.available());
   if (selected.length === 0) {
-    console.error('No SVG renderer found. Install one of: resvg, librsvg (rsvg-convert), inkscape, imagemagick, or Chrome/Edge.');
+    console.error('No SVG renderer found. Run --doctor for setup instructions.');
     process.exit(2);
   }
   let used = null;
@@ -81,13 +82,29 @@ function renderOne(inPath, outPath, w, h, bg, forcedRenderer) {
     process.exit(3);
   }
   const dims = readPngDimensions(outPath);
-  return { renderer: used, output: outPath, width: dims?.width, height: dims?.height, bytes: statSync(outPath).size };
+  const budget = opts.maxKb ? enforceMaxKb(outPath, opts.maxKb) : null;
+  return {
+    renderer: used,
+    output: outPath,
+    width: dims?.width,
+    height: dims?.height,
+    bytes: budget ? budget.bytes : statSync(outPath).size,
+    ...(budget ? { withinBudget: budget.withinBudget, optimizedWith: budget.optimizedWith } : {}),
+  };
 }
 
 function main() {
   const opts = parseArgs(process.argv.slice(2));
+  if (opts.doctor) {
+    console.log(JSON.stringify(buildDoctorReport(buildRenderers('', '', 1, 1, null))));
+    return;
+  }
+  if (opts.fromCss) {
+    console.log(JSON.stringify(extractCssTheme(resolve(opts.fromCss))));
+    return;
+  }
   if (!opts.input || !opts.output) {
-    console.error('Usage: node svg2png.mjs <input.svg> <output.png> [--width N] [--height N] [--scale N] [--bg COLOR] [--sizes 32,180,192,512] [--renderer NAME]');
+    console.error('Usage: node svg2png.mjs <input.svg> <output.png> [--width N] [--height N] [--scale N] [--bg COLOR] [--sizes 32,180,192,512] [--max-kb N] [--meta] [--doctor] [--from-css FILE]');
     process.exit(1);
   }
   const inPath = resolve(opts.input);
@@ -107,7 +124,7 @@ function main() {
   if (opts.sizes?.length) {
     const ext = extname(outPath) || '.png';
     const stem = join(dirname(outPath), basename(outPath, ext));
-    const outputs = opts.sizes.map((size) => renderOne(inPath, `${stem}-${size}${ext}`, size, size, opts.bg, opts.renderer));
+    const outputs = opts.sizes.map((size) => renderOne(inPath, `${stem}-${size}${ext}`, size, size, opts));
     console.log(JSON.stringify({ ok: true, renderer: outputs[0].renderer, outputs }));
     return;
   }
@@ -115,8 +132,9 @@ function main() {
   const base = parseSvgSize(svgText);
   const targetW = Math.round((opts.width || (opts.height ? (base.w / base.h) * opts.height : base.w)) * opts.scale);
   const targetH = Math.round((opts.height || (opts.width ? (base.h / base.w) * opts.width : base.h)) * opts.scale);
-  const result = renderOne(inPath, outPath, targetW, targetH, opts.bg, opts.renderer);
-  console.log(JSON.stringify({ ok: true, ...result }));
+  const result = renderOne(inPath, outPath, targetW, targetH, opts);
+  const meta = opts.meta ? buildMetaSnippet(outPath, result.width, result.height) : null;
+  console.log(JSON.stringify({ ok: true, ...result, ...(meta ? { meta } : {}) }));
 }
 
 main();

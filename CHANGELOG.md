@@ -2,6 +2,13 @@
 
 All notable changes to ZenIMG are documented in this file.
 
+## [1.3.0] - 2026-12-09
+
+### Added
+- Added `skills/zenimg/scripts/zen-tools.mjs` with `--doctor` diagnostics, `--max-kb` budget enforcement/optimization, `--meta` OpenGraph snippet output, and `--from-css` palette extraction.
+- Added `skills/zenimg/references/components.md` covering SVG math recipes for donut rings, sparklines, multi-line text wrapping, and connector arrows.
+- Expanded `tests/svg2png.test.mjs` and updated `SKILL.md` + `README.md`.
+
 ## [1.2.2] - 2026-12-09
 
 ### Changed

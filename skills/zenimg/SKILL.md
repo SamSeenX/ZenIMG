@@ -24,13 +24,13 @@ Generate crisp, production-ready PNG graphics for any project by authoring struc
 
 1. **Pick a preset** from [presets.md](./references/presets.md) (canvas dimensions, safe margins, and target file size).
 2. **Choose a visual style** from [styles.md](./references/styles.md):
-   - Inspect workspace files (`tokens.css`, `README.md`, `package.json`) first to match existing brand colors.
-   - If the style is open-ended, suggest 1 best-fit style plus 2 alternatives to the user before authoring. If the user or project already specifies a style/palette, proceed immediately.
+   - Run `node <skill-dir>/scripts/svg2png.mjs --from-css path/to/tokens.css` first if the workspace has CSS variables to extract exact brand hex colors automatically.
+   - If no palette exists, suggest 1 best-fit style plus 2 alternatives to the user before authoring. If the user or project already specifies a style/palette, proceed immediately.
 3. **Resolve output folder (always inside `pwd`):**
    - **Never** write user-facing SVGs, previews, or PNGs into `/tmp` or hidden agent scratch folders. Always keep them inside the current working directory (`pwd`) so the user can open them easily.
    - If the user specified an output path, use it. For side-by-side previews or drafts, write inside `./temp/` in `pwd` and clean up `./temp/` after finalizing (unless the user asks to keep the SVGs).
    - For final assets, reuse an existing project folder (`./assets/`, `./public/`, `./static/`) if present, or ask the user whether to save in `./assets/`, `./temp/`, or a custom folder name.
-4. **Design the layout** on an explicit grid before writing SVG:
+4. **Design the layout** on an explicit grid before writing SVG (see [components.md](./references/components.md) for donut rings, sparklines, multi-line text, and connector math):
    - Follow the chosen style's 4 to 6 color palette (background, surface, primary, accent, ink, muted).
    - Reserve generous outer padding (at least 8% to 12% of the shortest side) so text and icons never clip.
 5. **Author clean SVG** following the SVG Hygiene Rules below.
@@ -61,4 +61,8 @@ Generate crisp, production-ready PNG graphics for any project by authoring struc
 | `--scale N` | Multiplier applied to width and height (default `1`) | `--scale 2` |
 | `--bg COLOR` | Solid background fill (default transparent) | `--bg "#0f172a"` |
 | `--sizes LIST` | Batch-export square PNG sizes (writes `<name>-<size>.png`) | `--sizes 32,180,192,512` |
+| `--max-kb N` | Enforce max file size (auto-optimizes if `pngquant`/`oxipng`/`magick` exist) | `--max-kb 300` |
+| `--meta` | Include OpenGraph `<meta>` HTML snippet in JSON output | `--meta` |
+| `--from-css FILE` | Extract CSS custom properties and hex colors from a stylesheet | `--from-css src/tokens.css` |
+| `--doctor` | Check installed renderers, optimizers, and OS setup hints | `--doctor` |
 | `--renderer NAME` | Force a specific renderer (`resvg`, `rsvg-convert`, `inkscape`, `magick`, `convert`, `browser`) | `--renderer rsvg-convert` |

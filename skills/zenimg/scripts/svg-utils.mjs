@@ -15,6 +15,10 @@ export function parseArgs(argv) {
     bg: null,
     renderer: null,
     sizes: null,
+    maxKb: null,
+    meta: false,
+    doctor: false,
+    fromCss: null,
   };
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
@@ -24,6 +28,10 @@ export function parseArgs(argv) {
     else if (a === '--scale' && argv[i + 1]) opts.scale = Number(argv[++i]);
     else if (a === '--bg' && argv[i + 1]) opts.bg = argv[++i];
     else if (a === '--renderer' && argv[i + 1]) opts.renderer = argv[++i];
+    else if (a === '--max-kb' && argv[i + 1]) opts.maxKb = Number(argv[++i]);
+    else if (a === '--from-css' && argv[i + 1]) opts.fromCss = argv[++i];
+    else if (a === '--meta') opts.meta = true;
+    else if (a === '--doctor') opts.doctor = true;
     else if (a === '--sizes' && argv[i + 1]) {
       opts.sizes = argv[++i].split(',').map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n > 0);
     } else if (!a.startsWith('-')) {

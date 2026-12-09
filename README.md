@@ -73,11 +73,15 @@ ln -s "$(pwd)/ZenIMG/skills/zenimg" ~/.gemini/skills/zenimg
 Agents invoke this automatically, or you can run it directly:
 
 ```bash
-# Single high-DPI PNG
-node skills/zenimg/scripts/svg2png.mjs input.svg output.png --width 1200 --scale 2 --bg "#0f172a"
+# Single high-DPI PNG with OpenGraph <300 KB budget & HTML meta tags
+node skills/zenimg/scripts/svg2png.mjs input.svg og.png --width 256 --max-kb 300 --meta
 
 # Batch-export an app icon / favicon pack (icon-32.png, icon-180.png, icon-192.png, icon-512.png)
 node skills/zenimg/scripts/svg2png.mjs icon.svg icon.png --sizes 32,180,192,512
+
+# Check available renderers or extract brand colors from CSS
+node skills/zenimg/scripts/svg2png.mjs --doctor
+node skills/zenimg/scripts/svg2png.mjs --from-css src/tokens.css
 ```
 
 ## Example Agent Prompts
@@ -109,11 +113,13 @@ ZenIMG/
 │   └── zenimg/
 │       ├── SKILL.md
 │       ├── references/
+│       │   ├── components.md
 │       │   ├── presets.md
 │       │   └── styles.md
 │       └── scripts/
 │           ├── svg-utils.mjs
-│           └── svg2png.mjs
+│           ├── svg2png.mjs
+│           └── zen-tools.mjs
 ├── tests/
 │   └── svg2png.test.mjs
 ├── .github/
