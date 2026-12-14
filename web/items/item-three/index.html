@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Sub-200-Line Codebase Rule | VanillaSSG</title>
+  <meta name="description" content="Why strict file size limits prevent spaghetti dependencies and maintain effortless refactoring throughout the entire software lifecycle.">
+    <!-- Search Engine Directives -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+
+  <!-- Canonical & OpenGraph -->
+  <meta property="og:site_name" content="ZenIMG">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Sub-200-Line Codebase Rule | VanillaSSG">
+  <meta property="og:description" content="Why strict file size limits prevent spaghetti dependencies and maintain effortless refactoring throughout the entire software lifecycle.">
+  <meta property="og:url" content="https://zenimg.samseen.dev/items/item-three/">
+  <meta property="og:image" content="https://zenimg.samseen.dev/og-thumbnail.png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="ZenIMG Emblem">
+
+  <!-- Twitter Compact Card (Side-by-Side Thumbnail) -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Sub-200-Line Codebase Rule | VanillaSSG">
+  <meta name="twitter:description" content="Why strict file size limits prevent spaghetti dependencies and maintain effortless refactoring throughout the entire software lifecycle.">
+  <meta name="twitter:image" content="https://zenimg.samseen.dev/og-thumbnail.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>(function(){var b={paper:'#f4f3ef',expressive:'#eef4f2',graphite:'#111518'},c={paper:'light',expressive:'light',graphite:'dark'},t='paper';try{var s=localStorage.getItem('app-theme');if(s&&b[s])t=s;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='graphite';}catch(e){}var r=document.documentElement;r.dataset.ui=t;r.style.backgroundColor=b[t];r.style.colorScheme=c[t];})();</script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="canonical" href="https://zenimg.samseen.dev/items/item-three/">
+
+  <!-- Agentic Resource Discovery & LLM Directives -->
+  <link rel="ard" type="application/json" href="https://zenimg.samseen.dev/.well-known/ard.json">
+  <link rel="alternate" type="text/plain" href="https://zenimg.samseen.dev/llms.txt" title="LLM Content Manifest">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Sub-200-Line Codebase Rule",
+  "description": "Why strict file size limits prevent spaghetti dependencies and maintain effortless refactoring throughout the entire software lifecycle.",
+  "datePublished": "2026-03-01",
+  "mainEntityOfPage": "https://zenimg.samseen.dev/items/item-three/",
+  "author": {
+    "@type": "Organization",
+    "name": "ZenIMG Community"
+  },
+  "wordCount": 82,
+  "timeRequired": "PT1M"
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://zenimg.samseen.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Items",
+      "item": "https://zenimg.samseen.dev/items/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The Sub-200-Line Codebase Rule",
+      "item": "https://zenimg.samseen.dev/items/item-three/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <header class="site-header">
+  <div class="header-container">
+    <a href="/" class="brand-logo" aria-label="ZenIMG Home">
+      <svg class="logo-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="4" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <path d="M21 15l-5-5L5 21" />
+      </svg>
+      <span class="logo-text">ZenIMG</span>
+    </a>
+    <nav id="site-nav" class="site-nav" aria-label="Main Navigation">
+      <ul class="nav-list">
+        <li><a href="/#why-svg" class="nav-link">Why SVG</a></li>
+        <li><a href="/#styles" class="nav-link">9 Styles</a></li>
+        <li><a href="/#cli" class="nav-link">CLI Tools</a></li>
+        <li><a href="/#showcase" class="nav-link">Showcase</a></li>
+        <li><a href="https://github.com/SamSeenX/ZenIMG/blob/main/skills/zenimg/SKILL.md" class="nav-link" target="_blank" rel="noopener noreferrer">SKILL.md</a></li>
+        <li><a href="https://github.com/SamSeenX/ZenIMG" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="theme-switcher-pill" role="group" aria-label="Theme Switcher">
+        <button type="button" class="theme-swatch-btn" data-theme="paper" title="Calm Paper" aria-label="Switch to Calm Paper theme" aria-pressed="true" style="--swatch-bg: #0f766e; --swatch-accent: #ff6440;"></button>
+        <button type="button" class="theme-swatch-btn" data-theme="expressive" title="Material Expressive" aria-label="Switch to Material Expressive theme" aria-pressed="false" style="--swatch-bg: #d6ebe4; --swatch-accent: #0d9488;"></button>
+        <button type="button" class="theme-swatch-btn" data-theme="graphite" title="Dark Graphite" aria-label="Switch to Dark Graphite theme" aria-pressed="false" style="--swatch-bg: #111518; --swatch-accent: #2dd4bf;"></button>
+      </div>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+  <main class="container">
+    <article class="page-header">
+      <div style="display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.5rem;">
+        <span class="badge" style="color: var(--accent); font-weight: 600; text-transform: uppercase; font-size: 0.85rem;">Best Practices</span>
+        <span style="color: var(--text-secondary); font-size: 0.85rem;">&bull;</span>
+        <span style="color: var(--text-secondary); font-size: 0.85rem;">1 min read</span>
+      </div>
+      <h1>The Sub-200-Line Codebase Rule</h1>
+      <p style="color: var(--text-secondary);">Modular simplicity that keeps your codebase clean and AI-friendly.</p>
+    </article>
+    <div class="prose">
+      <p>Software systems deteriorate when individual files grow into unmanageable monoliths. Imposing a strict 200-line limit forces disciplined architecture.</p>
+<h2>Why 200 Lines Matters</h2>
+<p>When files stay concise, every module has a single clear purpose.<br><ul><li><strong>Fast Cognitive Load</strong>: Developers can review and understand an entire file in under two minutes.</li><li><strong>AI Pairing Resilience</strong>: Automated coding tools and language models maintain higher accuracy without context saturation.</li><li><strong>Easy Testing</strong>: Compact functions with explicit inputs and outputs are trivial to verify and refactor.</li></ul></p>
+      <p style="margin-top: 2rem;"><a href="/items/" class="btn btn-secondary">&larr; Back to Collection</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg class="logo-mark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path d="M21 15l-5-5L5 21" />
+        </svg>
+        <span>ZenIMG</span>
+      </div>
+      <p class="footer-tagline">SVG-first local PNG asset generator for AI agents. $0 API cost.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer Navigation">
+      <a href="/#why-svg">Why SVG</a>
+      <a href="/#styles">9 Styles</a>
+      <a href="/#cli">CLI Tools</a>
+      <a href="/#showcase">Showcase</a>
+      <a href="https://github.com/SamSeenX/ZenIMG" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-credit">
+      <span>&copy; 2026 ZenIMG v1.3.0 (MIT). Built by</span>
+      <a href="https://github.com/SamSeenX" target="_blank" rel="noopener noreferrer">SamSeen</a>.
+    </p>
+    <div class="footer-legal">
+      <a href="https://github.com/SamSeenX/ZenIMG/blob/main/skills/zenimg/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md ↗</a>
+      <a href="https://github.com/SamSeenX/ZenIMG/issues" target="_blank" rel="noopener noreferrer">Issues ↗</a>
+    </div>
+  </div>
+</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
